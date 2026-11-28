@@ -1,0 +1,28 @@
+========================================================================================================================================================================
+                              ARQUITETURA DE DADOS DO PASSO 2: SEPARAÇÃO ENTRE CATÁLOGO GLOBAL (FIXO) E INSTÂNCIA DO PERFIL (CUSTOMIZÁVEL)
+========================================================================================================================================================================
+
+  [ CAMADA 1: CATÁLOGO GLOBAL (IMUTÁVEL P/ O USUÁRIO) ]           [ CAMADA 2: ÁREA DE PERSONALIZAÇÃO DO USUÁRIO ]            [ CAMADA 3: MÍDIAS E ENGAJAMENTO ]
+
+┌──────────────────────┐         ┌──────────────────────┐       ┌─────────────────────────────────────────────────┐       ┌────────────────────────────────────────┐
+│     [( ARTISTA )]    │         │      [( ÁLBUM )]     │       │         [( ITEM_PERFIL_ALBUM )] (Pivô)          │       │    [( MIDIA_PARTICULAR_USUARIO )]      │
+├──────────────────────┤         ├──────────────────────┤       ├─────────────────────────────────────────────────┤       ├────────────────────────────────────────┤
+│ PK  Id               │ 1     N │ PK  Id               │ 1   N │ PK  Id                                          │ 1   N │ PK  Id                                 │
+│     Nome             ├────────►│ FK  ArtistaId        ├──────►│ FK  UsuarioId (Dono do Perfil)                  ├──────►│ FK  ItemPerfilAlbumId                  │
+│     FotoUrl          │         │     Titulo           │       │ FK  AlbumId   (Aponta p/ Dados Fixos do Álbum)  │       │     TipoMidia (Foto / Video)           │
+│     Biografia        │         │     CapaOficialUrl   │       ├─────────────────────────────────────────────────┤       │     ArquivoUrl (Foto do CD/Encarte/etc)│
+└──────────────────────┘         │     TempoTotalSeg    │       │     StatusEtapa (0 = EmEdicao, 1 = Publicado)   │       │     OrdemExibicao                      │
+                                 │     StatusValidacao  │       │     TipoLista   (ColecaoPossui / ListaDesejos)  │       └────────────────────────────────────────┘
+                                 └──────────┬───────────┘       │     FormatoFisico (CD, Vinil, Fita, DVD, etc.)  │
+                                            │ 1                 │     NotaAtribuida (Ex: 0.0 a 5.0 ou 0 a 10)     │       ┌────────────────────────────────────────┐
+                                            │                   │     DescricaoParticular (Estado, edição, etc.)  │       │      [( INTERACAO_SOCIAL_ITEM )]       │
+                                            ▼ N                 │     ComentarioResenha (Opinião sobre a obra)    │       ├────────────────────────────────────────┤
+                                 ┌──────────────────────┐       │     IsCurtido / IsSalvo / IsFavorito (Booleans) │ 1   N │ PK  Id                                 │
+                                 │     [( MÚSICA )]     │       │     DataAdicao / DataPublicacao                 ├──────►│ FK  ItemPerfilAlbumId (ou PostId)      │
+                                 ├──────────────────────┤       └─────────────────────────────────────────────────┘       │ FK  UsuarioInteracaoId                 │
+                                 │ PK  Id               │                                                                 │     Tipo (Curtida, Comentario, Share)  │
+                                 │ FK  AlbumId          │                                                                 │     TextoComentario                    │
+                                 │     NumeroFaixa      │                                                                 └────────────────────────────────────────┘
+                                 │     Titulo           │
+                                 │     DuracaoSegundos  │
+                                 └──────────────────────┘

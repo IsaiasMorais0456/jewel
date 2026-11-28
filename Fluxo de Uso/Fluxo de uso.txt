@@ -1,0 +1,162 @@
+========================================================================================================================================================================
+                                PASSO 1: AUTENTICAÇÃO, INTEGRIDADE DA CONTA, PERSONALIZAÇÃO DO PERFIL E MONTAGEM DA VITRINE
+========================================================================================================================================================================
+
+      [ ZONA 1: AUTENTICAÇÃO E SEGURANÇA ]                     [ ZONA 2: INICIALIZAÇÃO DO PERFIL ]               [ ZONA 3: VITRINE E DESTAQUES PESSOAIS ]
+
+┌─────────────────────────────────────────────────────┐      ┌───────────────────────────────────────────┐      ┌──────────────────────────────────────────────────┐
+│ [1. GATEWAY DE ACESSO]                              │      │ [3. SETUP INICIAL DO USUÁRIO]             │      │ [4. ORGANIZAÇÃO DA VITRINE PUBLICA]              │
+│ Usuário realiza cadastro ou login na plataforma     │      │ Cadastro de dados básicos de exibição     │      │ Usuário escolhe itens do catálogo para destaque  │
+└──────────────────────────┬──────────────────────────┘      └─────────────────────┬─────────────────────┘      └────────────────────────┬─────────────────────────┘
+                           │                                                       │                                                     │
+                           ▼                                                       ▼                                                     ▼
+                  ╱─────────────────╲                        ┌───────────────────────────────────────────┐      ┌──────────────────────────────────────────────────┐
+                ╱   Credenciais e     ╲ ────(Falha)─────────►│ Retorna erro de validação (ex: e-mail     │      │ 🏆 DESTAQUES DO PERFIL (Herdados do Catálogo):   │
+                ╲   Token JWT Válido? ╱                      │ já em uso, senha fraca ou incorreta)      │      │  • Fixar Artistas Favoritos (Top 3, Top 5)       │
+                  ╲─────────────────╱                        └───────────────────────────────────────────┘      │  • Fixar Álbuns de Cabeceira                     │
+                           │                                                       │                            │  • Fixar Músicas que definem o gosto musical     │
+                           │ SIM (Sucesso)                                         │                            ├──────────────────────────────────────────────────┤
+                           ▼                                                       ▼                            │ 📊 RANKINGS PERSONALIZADOS:                      │
+┌─────────────────────────────────────────────────────┐      ┌───────────────────────────────────────────┐      │  • Montagem de listas ordenadas (ex: "Meus       │
+│ [( ENTIDADE: USUÁRIO )]                             │      │ [( ENTIDADE: PERFIL )]                    │      │    Álbuns Favoritos de Shoegaze de 1990")        │
+│ • Id, Nome, Email, SenhaHash, DataCriacao           │ 1:1  │ • UsuarioId, BioTexto, FotoAvatarUrl      │ 1:N  │  • Definição de Posição (1º, 2º, 3º...)          │
+│ • Roles (User, Admin, Loja)                         ├─────►│ • Privacidade (Público / Privado)         ├─────►└────────────────────────┬─────────────────────────┘
+└──────────────────────────┬──────────────────────────┘      └─────────────────────┬─────────────────────┘                               │
+                           │                                                       │                                                     ▼
+                           └───────────────────────────────────────────────────────┘                            ┌──────────────────────────────────────────────────┐
+                                          [2. GERAÇÃO DE SESSÃO]                                                │ [( ENTIDADE: RANKING_PESSOAL )]                  │
+                                     Gera Token para navegação segura                                           │ • PerfilId, CategoriaRanking, Posicao            │
+                                                                                                                │ • ReferenciaId (Aponta p/ Artista ou Álbum)      │
+                                                                                                                └──────────────────────────────────────────────────┘
+
+========================================================================================================================================================================
+                                  PASSO 2: BUSCA NO BANCO INTERNO, CADASTRO COLABORATIVO, VALIDAÇÃO DE CAPA E ETAPA DE EDIÇÃO PESSOAL
+========================================================================================================================================================================
+
+      [ ZONA 1: BUSCA E ALIMENTAÇÃO DO CATÁLOGO ]                     [ ZONA 2: VALIDAÇÃO E DADOS FIXOS ]                [ ZONA 3: EDIÇÃO DO USUÁRIO E APRESENTAÇÃO ]
+
+┌─────────────────────────────────────────────────────┐                                                             ┌──────────────────────────────────────────────────┐
+│ [1. USUÁRIO REALIZA BUSCA INTERNA]                  │                                                             │ [4. ÁREA DE EDIÇÃO / PERSONALIZAÇÃO (STAGING)]   │
+│ Pesquisa por Álbum, Artista ou Música na plataforma │                                                             │ (Etapa privada antes de ir ao perfil público)    │
+└──────────────────────────┬──────────────────────────┘                                                             ├──────────────────────────────────────────────────┤
+                           │                                                                                        │ 🔒 DADOS FIXOS (Herdados do Banco Principal):    │
+                           ▼                                                                                        │  • Nome do Álbum, Artista e Ano                  │
+                  ╱─────────────────╲         SIM (Álbum Encontrado)  ┌───────────────────────────────────────┐     │  • Lista de Músicas (Tracklist) e Tempo Total    │
+                ╱   Existe no Banco   ╲──────────────────────────────►│   [( ENTIDADE GLOBAL: ÁLBUM FIXO )]   │────►│  • Foto da Capa Oficial                          │
+                ╲   Principal Local?  ╱                               │ • Id, Titulo, ArtistaId, Ano          │ FK  ├──────────────────────────────────────────────────┤
+                  ╲─────────────────╱                                 │ • TempoTotal, CapaOficialUrl          │Fixa │ ✏️ PARTICULARIDADES DO USUÁRIO (Editáveis):      │
+                           │                                          ├───────────────────────────────────────┤     │  • Upload de Fotos e Vídeos reais do seu item    │
+                           │ NÃO (Inédito no Banco)                   │  [( ARTISTA )]   1:N    [( MÚSICA )]  │     │  • Comentário pessoal, Resenha e Descrição       │
+                           ▼                                          │ • Id, Nome            • Id, AlbumId   │     │  • Atribuição de Nota (Avaliação do Álbum)       │
+┌─────────────────────────────────────────────────────┐               │ • FotoArtista         • NumeroFaixa   │     │  • Marcação de Curtida, Favorito e Salvamento    │
+│ [2. FORMULÁRIO DE CADASTRO NO BANCO PRINCIPAL]      │               │ • GeneroBase          • Titulo, Tempo │     │  • Vínculo de Mídia (CD, Vinil, Fita, DVD, etc.) │
+│ Usuário alimenta o catálogo global da plataforma:   │               └───────────────────▲───────────────────┘     └────────────────────────┬─────────────────────────┘
+│ • Nome do Álbum, Artista e Ano de Lançamento        │                                   │                                                  │
+│ • Cadastro das Músicas (Faixas) + Tempo Total       │                                   │ IMAGEM E DADOS APROVADOS                         │ Usuário confirma e
+│ • Upload da Foto da Capa Oficial do Álbum           │                                   │ (Registra no Banco Global)                       │ publica no perfil
+└──────────────────────────┬──────────────────────────┘               ┌───────────────────┴───────────────────┐                              ▼
+                           │                                          │  [3. PIPELINE DE VALIDAÇÃO DE CAPA]   │     ┌──────────────────────────────────────────────────┐
+                           └─────────────────────────────────────────►│ • Checagem técnica (Proporção 1:1/MB) │     │       [5. APRESENTAÇÃO PÚBLICA NO SISTEMA]       │
+                                       Envia para verificação         │ • Verificação de imagem válida/Álbum  │     └───────────┬──────────────────────────┬───────────┘
+                                                                      │ • Filtro anti-duplicidade e conteúdo  │                 │                          │
+                                                                      └───────────────────┬───────────────────┘                 ▼                          ▼
+                                                                                          │ IMAGEM INVÁLIDA         ┌───────────────────────┐  ┌───────────────────────┐
+                                                                                          ▼                         │ [( PERFIL / ACERVO )] │  │   [( FEED SOCIAL )]   │
+                                                                      ┌───────────────────────────────────────┐     │ • Vitrine da Coleção  │  │ • Post com as fotos e │
+                                                                      │ [BLOQUEIO E SOLICITAÇÃO DE CORREÇÃO]  │     │   ou Lista de Desejos │  │   vídeos do usuário   │
+                                                                      │ • Retorna erro e pede imagem válida   │     │ • Exibe nota, fotos e │  │ • Recebe curtidas,    │
+                                                                      └───────────────────────────────────────┘     │   descrição própria   │  │   comentários e shares│
+                                                                                                                    └───────────────────────┘  └───────────────────────┘
+========================================================================================================================================================================
+                                PASSO 3: FEED SOCIAL, PUBLICAÇÕES, ENGAJAMENTO E COMUNIDADES NICHADAS (CORE INSTAGRAM/REDES)
+========================================================================================================================================================================
+
+      [ ZONA 1: CRIAÇÃO DE CONTEÚDO E PUBLICAÇÃO ]             [ ZONA 2: DISTRIBUIÇÃO E TIMELINE (FEED) ]        [ ZONA 3: INTERAÇÕES SOCIAIS E COMUNIDADES ]
+
+┌─────────────────────────────────────────────────────┐      ┌───────────────────────────────────────────┐      ┌──────────────────────────────────────────────────┐
+│ [1. MOTOR DE PUBLICAÇÃO (POSTAGEM)]                 │      │ [3. MONTAGEM DA TIMELINE (FEED)]          │      │ [4. ENGAJAMENTO DA COMUNIDADE]                   │
+│ Usuário decide criar um conteúdo para os seguidores │      │ Algoritmo busca posts de quem o usuário   │      │ Outros usuários visualizam e interagem com o post│
+└──────────────────────────┬──────────────────────────┘      │ segue e de comunidades que participa      │      └────────────────────────┬─────────────────────────┘
+                           │                                 └─────────────────────┬─────────────────────┘                               │
+                           ▼                                                       │                                                     ▼
+                  ╱─────────────────╲                                              ▼                            ┌──────────────────────────────────────────────────┐
+                ╱  Post Livre ou      ╲ ────(Livre)──────────┐ ┌───────────────────────────────────────────┐    │ 💬 AÇÕES POSSÍVEIS:                              │
+                ╲  Vinculado a Álbum? ╱                      │ │ [( ENTIDADE: TIMELINE_CACHE / QUERY )]    │    │  • Curtir (Like) na postagem                     │
+                  ╲─────────────────╱                        │ │ • Agrega Posts por DataCriacao (DESC)     │    │  • Comentar no texto/fotos da postagem           │
+                           │                                 │ │ • Traz metadados do Perfil do Autor       │    │  • Compartilhar no próprio perfil                │
+                           │ (Vinculado ao Item/Acervo)      │ │ • Traz miniatura da capa do Álbum (se houver)│ └────────────────────────┬─────────────────────────┘
+                           ▼                                 │ └─────────────────────┬─────────────────────┘                             │
+┌─────────────────────────────────────────────────────┐      │                       │                                                   ▼
+│ [2. ANEXOS E TEXTO]                                 │      │                       ▼                          ┌──────────────────────────────────────────────────┐
+│ • Digita resenha, opinião ou história da aquisição  │      │ ┌───────────────────────────────────────────┐    │ [( ENTIDADES: INTERACAO_SOCIAL )]                │
+│ • Faz upload de fotos/vídeos (ex: tocando o vinil)  │      │ │ 📱 EXIBIÇÃO NO FRONT-END                  │    │  [( CURTIDA )]   [( COMENTÁRIO )]  [( SHARE )]   │
+└──────────────────────────┬──────────────────────────┘      │ │ Feed infinito renderizando os cards com   │    │  • PostId         • PostId          • PostId     │
+                           │                                 │ │ carrossel de imagens e contadores reais   │◄───┤  • UsuarioId      • UsuarioId       • UsuarioId  │
+                           ▼                                 │ └───────────────────────────────────────────┘    │  • Data           • Texto, Data     • Data       │
+┌─────────────────────────────────────────────────────┐      │                                                  └────────────────────────┬─────────────────────────┘
+│ [( ENTIDADE: POST )] e [( POST_MIDIA )]             │◄─────┘                                                                           │
+│ • Id, UsuarioId, ItemPerfilAlbumId (FK Opcional)    │                                                                                  ▼
+│ • TextoConteudo, DataCriacao, Contadores (0)        │                                                         ┌──────────────────────────────────────────────────┐
+│ • ArquivoUrl, TipoMidia (Foto/Vídeo), OrdemExibicao │                                                         │ [5. NOTIFICAÇÕES]                                │
+└─────────────────────────────────────────────────────┘                                                         │ Autor do post recebe alerta da interação         │
+                                                                                                                └──────────────────────────────────────────────────┘
+
+
+========================================================================================================================================================================
+                                     PASSO 4: DIAGRAMA DE ENTIDADE-RELACIONAMENTO (DER) - ARQUITETURA DO BANCO DE DADOS
+========================================================================================================================================================================
+
+   [ MÓDULO 2: CATÁLOGO GLOBAL ]                  [ MÓDULO 3: ACERVO / COLEÇÃO (STAGING) ]                 [ MÓDULO 1: IDENTIDADE E PERFIL ]
+  (Dados imutáveis após aprovação)                 (A ponte entre o Catálogo e o Usuário)                      (Autenticação e Destaques)
+
+┌─────────────────────────────────┐               ┌──────────────────────────────────────┐                 ┌─────────────────────────────────┐
+│          [( ARTISTA )]          │               │        [( ITEM_PERFIL_ALBUM )]       │                 │          [( USUÁRIO )]          │
+│ PK Id                           │               │ PK Id                                │                 │ PK Id                           │
+│    Nome                         │               │ FK UsuarioId ──────────────(1:N)───────────────────────┤    Nome, Email                  │
+│    FotoUrl, Biografia           │               │ FK AlbumId ──────────────────┐       │                 │    SenhaHash, DataCriacao       │
+└───────────────┬─────────────────┘               │    TipoLista                 │       │                 └────────────────┬────────────────┘
+                │ 1                               │    FormatoFisico             │       │                                  │ 1 (Dono)
+                │                                 │    NotaAtribuida             │       │                                  │
+                ▼ N                               │    Resenha, IsFavorito       │       │                                  ▼ 1 
+┌─────────────────────────────────┐               │    StatusPublicacao          │       │                 ┌─────────────────────────────────┐
+│           [( ALBUM )]           │◄────(1:N)─────┤                              │       │                 │           [( PERFIL )]          │
+│ PK Id                           │               └──────────────┬───────────────┘       │                 │ PK Id                           │
+│ FK ArtistaId                    │                              │ 1                     │                 │ FK UsuarioId                    │
+│    Titulo, AnoLancamento        │                              │                       │                 │    Bio, FotoAvatarUrl           │
+│    CapaOficialUrl               │                              ▼ N                     │                 └────────────────┬────────────────┘
+│    StatusValidacao              │               ┌──────────────────────────────────────┐│                                  │ 1 
+└───────────────┬─────────────────┘               │    [( MIDIA_PARTICULAR_USUARIO )]    ││                                  │
+                │ 1                               │ PK Id                                ││                                  ▼ N
+                │                                 │ FK ItemPerfilAlbumId                 ││                ┌─────────────────────────────────┐
+                ▼ N                               │    ArquivoUrl (Foto real)            ││                │      [( RANKING_PESSOAL )]      │
+┌─────────────────────────────────┐               │    OrdemExibicao                     ││                │ PK Id                           │
+│          [( MUSICA )]           │               └──────────────────────────────────────┘│                │ FK PerfilId                     │
+│ PK Id                           │                                                       │                │    Categoria (Favoritos, etc)   │
+│ FK AlbumId                      │                                                       │                │    Posicao, ReferenciaId        │
+│    NumeroFaixa, Titulo          │                                                       │                └─────────────────────────────────┘
+│    DuracaoSegundos              │                                                       │
+└─────────────────────────────────┘                                                       │
+                                                                                          │
+------------------------------------------------------------------------------------------│-----------------------------------------------------------------------------
+                                        [ MÓDULO 4: SOCIAL E FEED (CORE INSTAGRAM) ]      │
+------------------------------------------------------------------------------------------│-----------------------------------------------------------------------------
+                                                                                          │
+                                                  ┌──────────────────────────────────────┐│                ┌─────────────────────────────────┐
+                                                  │              [( POST )]              ││                │          [( SEGUIDOR )]         │
+                                                  │ PK Id                                ││                │ FK UsuarioSeguidorId ──────┐    │
+       (Post pode ser sobre um álbum da coleção   │ FK UsuarioId ──────────────(1:N)──────┘                │ FK UsuarioSeguidoId  ──────┼(Auto-relacionamento
+        do usuário ou ser um post livre)          │ FK ItemPerfilAlbumId (Opcional) ◄────┐                 │    DataFollow              │ na tabela Usuário)
+                                                  │    TextoConteudo, DataCriacao        │                 └─────────────────────────────────┘
+                                                  └──────────────┬────────────────┬──────┘
+                                                                 │ 1              │ 1
+                                                                 │                │
+                                                                 ▼ N              ▼ N
+                                          ┌──────────────────────────────┐  ┌──────────────────────────────────────────┐
+                                          │       [( POST_MIDIA )]       │  │          [( INTERACAO_SOCIAL )]          │
+                                          │ PK Id                        │  │ PK Id                                    │
+                                          │ FK PostId                    │  │ FK PostId                                │
+                                          │    ArquivoUrl                │  │ FK UsuarioId (Quem interagiu)            │
+                                          │    TipoMidia (Foto, Video)   │  │    Tipo (Curtida, Comentario, Share)     │
+                                          │    OrdemExibicao             │  │    TextoComentario (Nullable)            │
+                                          └──────────────────────────────┘  └──────────────────────────────────────────┘
+========================================================================================================================================================================
