@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <Folder Include="IoC\" />
+      <Folder Include="Persistence\Configuration\" />
+      <Folder Include="Persistence\Context\" />
+      <Folder Include="Persistence\Repositories\" />
+      <Folder Include="Persistence\Seed\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\jewel.Domain\jewel.Domain.csproj" />
+    </ItemGroup>
+
+</Project>

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="jewel.Application/jewel.Application.csproj" />
+  <Project Path="jewel.Domain/jewel.Domain.csproj" />
+  <Project Path="jewel.Infrastructure/jewel.Infrastructure.csproj" />
+  <Project Path="jewel.web/jewel.web.csproj" />
+</Solution>

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <RootNamespace>jewel</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <Folder Include="ViewModels\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\jewel.Application\jewel.Application.csproj" />
+      <ProjectReference Include="..\jewel.Domain\jewel.Domain.csproj" />
+      <ProjectReference Include="..\jewel.Infrastructure\jewel.Infrastructure.csproj" />
+    </ItemGroup>
+
+</Project>

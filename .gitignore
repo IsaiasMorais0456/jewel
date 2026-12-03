@@ -1,0 +1,126 @@
+# =========================
+# Visual Studio
+# =========================
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.nupkg
+*.snupkg
+[Tt]humbs.db
+ehthumbs.db
+
+# =========================
+# Rider / VSCode
+# =========================
+.idea/
+*.sln.iml
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# =========================
+# Copilot & Ferramentas de IA
+# =========================
+CopilotSnapshots/
+ProjectEvaluation/
+
+# =========================
+# Build folders & .NET
+# =========================
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+*.log
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# =========================
+# Testes e Cobertura de Código
+# =========================
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+
+# =========================
+# Segredos, Variáveis de Ambiente e Configurações Locais
+# =========================
+.env
+.env.local
+.env.*.local
+secrets.json
+appsettings.Development.json
+appsettings.Local.json
+*.pfx
+*.pem
+*.key
+
+# =========================
+# Front-End (Node / Vite / React / Tailwind / etc.)
+# =========================
+node_modules/
+dist/
+dist-ssr/
+.next/
+.nuxt/
+.cache/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================
+# Uploads Locais & Arquivos Temporários (Mídias de Teste)
+# =========================
+wwwroot/uploads/*
+!wwwroot/uploads/.gitkeep
+uploads/*
+!uploads/.gitkeep
+temp/
+tmp/
+*.tmp
+*.bak
+*.swp
+
+# =========================
+# Banco de Dados Local & Docker
+# =========================
+*.db
+*.sqlite
+*.sqlite3
+*.sql.gz
+pgdata/
+docker-compose.override.yml
+
+# =========================
+# Sistemas Operacionais (Windows / Linux / macOS)
+# =========================
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+.DS_Store
+.AppleDouble
+.LSOverride
+*~
+.directory
